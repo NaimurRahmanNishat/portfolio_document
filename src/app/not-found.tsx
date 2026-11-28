@@ -1,3 +1,4 @@
+// src/app/not-found.tsx
 "use client";
 import notFound from "../../public/404.gif";
 import { motion } from "framer-motion";
@@ -59,3 +60,5 @@ const NotFoundPage = () => {
 };
 
 export default NotFoundPage;
+
+// 01768212224
