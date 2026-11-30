@@ -1,1 +1,35 @@
-[]
+[
+  {
+    "title": "Next Blog",
+    "image": "https://raw.githubusercontent.com/NaimurRahmanNishat/portfolio_document/main/public/projects/blogs-mx3waro4.png",
+    "category": "Fullstack Development",
+    "description": {
+      "overview": "Next Blog is a Newspaper in Bangladesh, offering online doctor consultations via video, text, and audio calls. It provides a convenient way for patients to connect with doctors from various hospitals across Bangladesh, particularly for emergency situations. Sebaghar also offers services like digital prescriptions, home diagnostic services, home nursing, and medicine delivery.",
+      "features": [
+        {
+          "name": "Authentication System",
+          "description": "Clerk authentication beautiful interface that works on all devices"
+        },
+        {
+          "name": "Responsive Dashboard",
+          "description": "Beautiful interface that works on all devices"
+        }
+      ],
+      "technologies": [
+        {
+          "name": "React 19",
+          "description": "Modern UI library"
+        },
+        {
+          "name": "TypeScript",
+          "description": "Type safety and better developer experience"
+        }
+      ]
+    },
+    "hosting": "Vercel",
+    "versionControl": "Git, GitHub, & Vs Code, Docker Nginx",
+    "link": "https://amar-sebaghor.vercel.app",
+    "github": "https://github.com/NaimurRahmanNishat/nextjs_blog",
+    "slug": "next-blog"
+  }
+]
