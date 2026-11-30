@@ -13,6 +13,18 @@
         {
           "name": "Responsive Dashboard",
           "description": "Beautiful interface that works on all devices"
+        },
+        {
+          "name": "Material Management",
+          "description": "Browse materials"
+        },
+        {
+          "name": "Infinite Scrolling",
+          "description": "Load materials as you scroll for better performance"
+        },
+        {
+          "name": "Dark/Light Mode",
+          "description": "Full theme support with seamless transitions"
         }
       ],
       "technologies": [
@@ -23,6 +35,18 @@
         {
           "name": "TypeScript",
           "description": "Type safety and better developer experience"
+        },
+        {
+          "name": "Next.js freamwork",
+          "description": "React framework with App Router"
+        },
+        {
+          "name": "Tailwind CSS",
+          "description": "Utility-first CSS framework"
+        },
+        {
+          "name": "shadcn/ui",
+          "description": "Accessible and customizable component library"
         }
       ]
     },
