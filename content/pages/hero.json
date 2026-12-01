@@ -1,0 +1,99 @@
+{
+  "name": "Naimur Rahman",
+  "roles": [
+    "Senior Software Engineer",
+    "Lead Developer",
+    "Full-Stack Developer",
+    "Cyber Security Researcher"
+  ],
+  "description": "Building high-performance web applications with seamless GitHub API markdown storage architectures.",
+  "primaryCta": {
+    "label": "View Projects",
+    "href": "/projects"
+  },
+  "secondaryCta": {
+    "label": "Contact Me",
+    "href": "/contact"
+  },
+  "skills": [
+    "Next.js",
+    "React",
+    "TypeScript",
+    "Node.js",
+    "Tailwind"
+  ],
+  "badges": [
+    {
+      "label": "React",
+      "icon": "Code",
+      "color": "cyan",
+      "x": 0,
+      "y": 8,
+      "depth": 90
+    },
+    {
+      "label": "Docker",
+      "icon": "Code",
+      "color": "cyan",
+      "x": -20,
+      "y": 40,
+      "depth": 80
+    },
+    {
+      "label": "Next.js",
+      "icon": "Globe",
+      "color": "violet",
+      "x": 80,
+      "y": 16,
+      "depth": 40
+    },
+    {
+      "label": "Node.js",
+      "icon": "Database",
+      "color": "emerald",
+      "x": 0,
+      "y": 70,
+      "depth": 70
+    },
+    {
+      "label": "Django",
+      "icon": "Layers",
+      "color": "sky",
+      "x": 85,
+      "y": 60,
+      "depth": 100
+    },
+    {
+      "label": "TypeScript",
+      "icon": "Layers",
+      "color": "sky",
+      "x": 70,
+      "y": 88,
+      "depth": 100
+    },
+    {
+      "label": "Git",
+      "icon": "GitBranch",
+      "color": "pink",
+      "x": 24,
+      "y": 94,
+      "depth": 20
+    },
+    {
+      "label": "API",
+      "icon": "Cpu",
+      "color": "amber",
+      "x": 55,
+      "y": 0,
+      "depth": 60
+    }
+  ],
+  "code": {
+    "role": "Software Engineer",
+    "stack": [
+      "Next.js",
+      "Django"
+    ],
+    "available": true
+  }
+}
