@@ -1,34 +1,22 @@
-// src/components/sections/HeroSection.tsx
+// src/components/home/hero/HeroSection.tsx
 'use client';
 import Link from 'next/link';
 import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowRight, Mail } from 'lucide-react';
+import type { HeroData } from '@/lib/hero-schema';
 import RoleRotator from './RoleRotator';
 import HeroShowcase3D from './HeroShowcase3D';
+import { FaFacebookF, FaGithub, FaLinkedinIn, FaTwitter, FaInstagram } from 'react-icons/fa';
 
-interface CtaLink {
-  label: string;
-  href: string;
-}
-
-interface HeroSectionProps {
-  name?: string;
-  roles?: string[];
-  description?: string;
-  primaryCta?: CtaLink;
-  secondaryCta?: CtaLink;
-  skills?: string[];
-  withBackground?: boolean;
-}
-const HeroSection = ({
-  name = 'Naimur Rahman',
-  roles = ['Senior Software Engineer', 'Lead Developer', 'Full-Stack Developer'],
-  description = 'Building high-performance web applications with seamless GitHub API markdown storage architectures.',
-  primaryCta = { label: 'View Projects', href: '/projects' },
-  secondaryCta = { label: 'Contact Me', href: '/contact' },
-  skills = ['Next.js', 'React', 'TypeScript', 'Node.js', 'Tailwind'],
-  withBackground = true,
-}: HeroSectionProps) => {
+const HeroSection = ({hero, withBackground = true}:{hero: HeroData;withBackground?: boolean;}) => {
+  const { name, roles, description, primaryCta, secondaryCta, skills } = hero;
+  const socialItems = [
+  { key: 'github', label: 'GitHub', href: hero.socials.github, Icon: FaGithub },
+  { key: 'facebook', label: 'Facebook', href: hero.socials.facebook, Icon: FaFacebookF },
+  { key: 'linkedin', label: 'LinkedIn', href: hero.socials.linkedin, Icon: FaLinkedinIn },
+  { key: 'twitter', label: 'Twitter', href: hero.socials.twitter, Icon: FaTwitter },
+  { key: 'instagram', label: 'Instagram', href: hero.socials.instagram, Icon: FaInstagram },
+].filter((s) => s.href);
   const prefersReducedMotion = useReducedMotion();
   const getEntranceProps = (delay: number) =>
     prefersReducedMotion
@@ -58,7 +46,6 @@ const HeroSection = ({
       <div className="mx-auto grid w-full max-w-7xl items-center gap-12 px-4 py-12 sm:px-6 lg:grid-cols-2 lg:gap-8 lg:py-20">
         {/* Left Column: Intro & CTAs */}
         <div className="text-center lg:text-left">
-
           <motion.h1
             {...getEntranceProps(0.1)}
             className="mt-6 flex flex-col font-poppins text-2xl font-extrabold leading-[1.1] tracking-tight text-white lg:text-5xl"
@@ -103,19 +90,39 @@ const HeroSection = ({
             {...getEntranceProps(0.45)}
             className="mt-8 flex flex-wrap items-center justify-center gap-2 lg:justify-start"
           >
-            {skills.map((skill) => (
+            {skills.map((skill, i) => (
               <li
-                key={skill}
+                key={`${skill}-${i}`}
                 className="rounded-md border border-white/10 bg-white/3 px-2.5 py-1 text-xs text-slate-400"
               >
                 {skill}
               </li>
             ))}
           </motion.ul>
+          {socialItems.length > 0 && (
+            <motion.div
+              {...getEntranceProps(0.55)}
+              className="mt-6 flex items-center justify-center gap-3 lg:justify-start"
+            >
+              {socialItems.map(({ key, label, href, Icon }) => (
+                <Link
+                  key={key}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={label}
+                  title={label}
+                  className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-slate-900/70 text-slate-300 transition hover:-translate-y-0.5 hover:border-cyan-400/50 hover:text-cyan-300 hover:shadow-[0_0_20px_rgba(34,211,238,0.35)]"
+                >
+                  <Icon className="h-4 w-4" />
+                </Link>
+              ))}
+            </motion.div>
+          )}
         </div>
 
         {/* Right Column: 3D Showcase */}
-        <HeroShowcase3D developerName={name} />
+        <HeroShowcase3D developerName={name} badges={hero.badges} code={hero.code} />
       </div>
     </section>
   );

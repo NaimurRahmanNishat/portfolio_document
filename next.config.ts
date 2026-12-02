@@ -4,6 +4,10 @@ const nextConfig: NextConfig = {
   /* config options here */
   experimental: {
     agentFeedback: true,
+    serverActions: { bodySizeLimit: "5mb" },
+  },
+  images: {
+    remotePatterns: [{ protocol: "https", hostname: "raw.githubusercontent.com" }],
   },
   cacheComponents: true,
   partialPrefetching: true,

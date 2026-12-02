@@ -7,10 +7,9 @@ const Resume = () => {
   return (
     <div>
       <Link
-        href="/resume.pdf"
+        href="/resume"
         target="_blank"
         rel="noopener noreferrer"
-        download="Naimur_Rahman_Resume.pdf"
         className="border inline-flex items-center gap-2 border-transparent bg-linear-to-r from-purple-500 to-indigo-500 text-white transition-all duration-300 px-3 py-1.5 rounded-lg shadow-sm hover:shadow-md cursor-pointer"
       >
         <span>Resume</span>

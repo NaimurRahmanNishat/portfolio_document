@@ -1,17 +1,23 @@
-// src/app/contact/page.tsx
-import ContactBackground from '@/components/ui/ContactBackground';
-import React from 'react'
+// src/app/(common)/contact/page.tsx
+import { Suspense } from "react";
+import ContactBackground from "@/components/ui/ContactBackground";
+import ContactView from "@/components/contact/ContactView";
+import { getContact } from "@/lib/contact";
 
-const ContactPage = () => {
-  return (
-    <main className="relative min-h-screen w-full overflow-hidden bg-[#02050a] text-slate-100 px-4">
-      <ContactBackground offsetX={0.22} />
-
-      <div className="relative z-30 max-w-xl ...">
-        Contact Page
-      </div>
-    </main>
-  )
+async function Contact() {
+  const contact = await getContact();
+  return <ContactView contact={contact} />;
 }
+
+const ContactPage = () => (
+  <main className="relative min-h-screen w-full overflow-hidden bg-[#05030d] px-4 py-12 text-slate-100">
+    <ContactBackground />
+    <div className="relative z-30 mx-auto max-w-6xl">
+      <Suspense fallback={<p className="text-center text-slate-400">Loading...</p>}>
+        <Contact />
+      </Suspense>
+    </div>
+  </main>
+);
 
 export default ContactPage;

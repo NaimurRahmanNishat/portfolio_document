@@ -13,7 +13,7 @@ interface INavItemProps {
   icon: LucideIcon;
 }
 
-const NavItem: INavItemProps[] = [
+export const NavItem: INavItemProps[] = [
   { href: "/", label: "Home", icon: Home },
   { href: "/about", label: "About", icon: User },
   { href: "/projects", label: "Projects", icon: Briefcase },
@@ -25,7 +25,7 @@ const NavItems = () => {
   const pathname = usePathname();
   const [hoveredItem, setHoveredItem] = useState<string | null>(null);
   return (
-    <div className="px-2 py-1 bg-slate-800 rounded-md">
+    <div className="px-2 py-1 rounded-md">
       <div className="flex items-center space-x-2">
         {NavItem.map((item) => {
           const isActive = pathname === item.href;

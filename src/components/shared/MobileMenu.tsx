@@ -1,89 +1,43 @@
 "use client";
-import { Sheet, SheetContent, SheetTrigger, SheetTitle } from "@/components/ui/sheet";
-import { Menu } from "lucide-react";
-import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { VisuallyHidden } from "@radix-ui/react-visually-hidden";
-import { TextAnimate } from "../ui/text-animate";
+import { motion } from "framer-motion";
+import { cn } from "@/lib/utils";
+import { NavItem } from "./NavItems";
 
 const MobileMenu = () => {
-  const [open, setOpen] = useState(false);
   const pathname = usePathname();
 
-  const handleLinkClick = () => {
-    setOpen(false);
-  };
-
-  const getLinkClassName = (href: string) => {
-    const isActive = pathname === href;
-    return isActive ? "text-pink-500 font-bold" : "text-primaryLight";
-  };
-
   return (
-    <div>
-      <Sheet open={open} onOpenChange={setOpen}>
-        <SheetTrigger className="cursor-pointer text-purple-500 p-1 focus:outline-none">
-          <Menu size={28} />
-        </SheetTrigger>
-        <SheetContent side="left" className="pt-28 px-4">
-          <VisuallyHidden>
-            <SheetTitle>Navigation Menu</SheetTitle>
-          </VisuallyHidden>
-          <div className="flex flex-col gap-y-4 text-2xl">
-            <Link
-              href="/"
-              onClick={handleLinkClick}
-              className={getLinkClassName("/")}
-            >
-              <TextAnimate animation="blurInUp" by="character" once>
-                Home
-              </TextAnimate>
-            </Link>
+    <nav className="md:hidden fixed bottom-10 left-4 right-4 z-50 rounded-2xl border border-white/50 bg-background/80 backdrop-blur-md shadow-lg shadow-black/40">
+      <ul className="flex items-center justify-around w-full px-2 py-2">
+        {NavItem.map((item) => {
+          const isActive = pathname === item.href;
 
-            <Link
-              href="/about"
-              onClick={handleLinkClick}
-              className={getLinkClassName("/about")}
-            >
-              <TextAnimate animation="blurInUp" by="character" once>
-                About
-              </TextAnimate>
-            </Link>
-
-            <Link
-              href="/projects"
-              onClick={handleLinkClick}
-              className={getLinkClassName("/projects")}
-            >
-              <TextAnimate animation="blurInUp" by="character" once>
-                Projects
-              </TextAnimate>
-            </Link>
-
-            <Link
-              href="/blogs"
-              onClick={handleLinkClick}
-              className={getLinkClassName("/blogs")}
-            >
-              <TextAnimate animation="blurInUp" by="character" once>
-                Blogs
-              </TextAnimate>
-            </Link>
-
-            <Link
-              href="/contact"
-              onClick={handleLinkClick}
-              className={getLinkClassName("/contact")}
-            >
-              <TextAnimate animation="blurInUp" by="character" once>
-                Contact
-              </TextAnimate>
-            </Link>
-          </div>
-        </SheetContent>
-      </Sheet>
-    </div>
+          return (
+            <li key={item.href}>
+              <Link
+                href={item.href}
+                aria-label={item.label}
+                className={cn(
+                  "relative flex items-center justify-center w-11 h-11 rounded-xl transition-colors",
+                  isActive ? "text-white" : "text-slate-400 hover:text-white"
+                )}
+              >
+                {isActive && (
+                  <motion.span
+                    layoutId="mobileActiveTab"
+                    className="absolute inset-0 -z-10 rounded-xl bg-linear-to-r from-purple-600 via-violet-600 to-indigo-600 shadow-lg shadow-purple-500/30"
+                    transition={{ type: "spring", bounce: 0.2, duration: 0.6 }}
+                  />
+                )}
+                <item.icon className="w-5 h-5" />
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
   );
 };
 

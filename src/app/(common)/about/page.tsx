@@ -1,17 +1,23 @@
-// src/app/about/page.tsx
-import AboutBackground from '@/components/ui/AboutBackground';
-import React from 'react'
+// src/app/(common)/about/page.tsx
+import { Suspense } from "react";
+import AboutBackground from "@/components/ui/AboutBackground";
+import AboutView from "@/components/about/AboutView";
+import { getAbout } from "@/lib/about";
 
-const AboutPage = () => {
-  return (
-    <main className="relative min-h-screen w-full overflow-hidden bg-[#020203] text-slate-100 px-4">
-      <AboutBackground offsetX={0.2} />
-
-      <div className="relative z-30 max-w-2xl ...">
-        About Page
-      </div>
-    </main>
-  )
+async function About() {
+  const about = await getAbout();
+  return <AboutView about={about} />;
 }
+
+const AboutPage = () => (
+  <main className="relative min-h-screen w-full overflow-hidden bg-[#05030d] px-4 py-12 text-slate-100">
+    <AboutBackground />
+    <div className="relative z-30 mx-auto max-w-6xl">
+      <Suspense fallback={<p className="text-center text-slate-400">Loading...</p>}>
+        <About />
+      </Suspense>
+    </div>
+  </main>
+);
 
 export default AboutPage;

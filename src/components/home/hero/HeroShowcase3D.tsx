@@ -1,6 +1,5 @@
 // src/components/home/hero/HeroShowcase3D.tsx
 'use client';
-
 import { useRef } from 'react';
 import {
   motion,
@@ -11,26 +10,27 @@ import {
   useTransform,
 } from 'framer-motion';
 import { Code, Cpu, Database, GitBranch, Globe, Layers } from 'lucide-react';
+import type { HeroData } from '@/lib/hero-schema';
 import './hero-animations.css';
+
+const ICON_MAP = { Code, Cpu, Database, GitBranch, Globe, Layers } as const;
+const COLOR_MAP = {
+  cyan: 'text-cyan-300',
+  violet: 'text-violet-300',
+  emerald: 'text-emerald-300',
+  sky: 'text-sky-300',
+  pink: 'text-pink-300',
+  amber: 'text-amber-300',
+} as const;
 
 interface HeroShowcase3DProps {
   developerName: string;
+  badges: HeroData['badges'];
+  code: HeroData['code'];
 }
 
-const TECH_BADGES = [
-  { label: 'React', Icon: Code, position: 'left-0 top-[8%]', depth: 90, delay: '0s', iconColor: 'text-cyan-300' },
-  { label: 'Docker', Icon: Code, position: 'left-[-20%] top-[40%]', depth: 80, delay: '-0.4s', iconColor: 'text-cyan-300' },
-  { label: 'Next.js', Icon: Globe, position: 'right-0 top-[16%]', depth: 40, delay: '-1.2s', iconColor: 'text-violet-300' },
-  { label: 'Node.js', Icon: Database, position: 'left-0 bottom-[22%]', depth: 70, delay: '-2.4s', iconColor: 'text-emerald-300' },
-  { label: 'Django', Icon: Layers, position: 'right-[-10%] bottom-[32%]', depth: 100, delay: '-3.1s', iconColor: 'text-sky-300' },
-  { label: 'TypeScript', Icon: Layers, position: 'right-[4%] bottom-[8%]', depth: 100, delay: '-3.1s', iconColor: 'text-sky-300' },
-  { label: 'Git', Icon: GitBranch, position: 'left-[24%] bottom-0', depth: 20, delay: '-0.6s', iconColor: 'text-pink-300' },
-  { label: 'API', Icon: Cpu, position: 'right-[26%] top-0', depth: 60, delay: '-1.8s', iconColor: 'text-amber-300' },
-];
-
-const HeroShowcase3D = ({ developerName }: HeroShowcase3DProps) => {
-
-const prefersReducedMotion = useReducedMotion();
+const HeroShowcase3D = ({ developerName, badges, code }: HeroShowcase3DProps) => {
+  const prefersReducedMotion = useReducedMotion();
   const containerRef = useRef<HTMLDivElement>(null);
   const isVisible = useInView(containerRef, { margin: '100px' });
 
@@ -115,10 +115,16 @@ const prefersReducedMotion = useReducedMotion();
                     <span className="text-violet-300">const</span>{' '}
                     <span className="text-cyan-300">developer</span> = {'{\n'}
                     {'  '}name: <span className="text-emerald-300">&quot;{developerName}&quot;</span>,{'\n'}
-                    {'  '}role: <span className="text-emerald-300">&quot;Software Engineer&quot;</span>,{'\n'}
-                    {'  '}stack: [<span className="text-emerald-300">&quot;Next.js&quot;</span>,{' '}
-                    <span className="text-emerald-300">&quot;Django&quot;</span>],{'\n'}
-                    {'  '}available: <span className="text-amber-300">true</span>,{'\n'}
+                    {'  '}role: <span className="text-emerald-300">&quot;{code.role}&quot;</span>,{'\n'}
+                    {'  '}stack: [
+                    {code.stack.map((s, i) => (
+                      <span key={`${s}-${i}`}>
+                        {i > 0 && ', '}
+                        <span className="text-emerald-300">&quot;{s}&quot;</span>
+                      </span>
+                    ))}
+                    ],{'\n'}
+                    {'  '}available: <span className="text-amber-300">{String(code.available)}</span>,{'\n'}
                     {'};'}
                     <span className="hero-cursor-blink ml-1 inline-block h-3 w-1.5 translate-y-0.5 bg-cyan-300" />
                   </code>
@@ -127,26 +133,29 @@ const prefersReducedMotion = useReducedMotion();
             </div>
 
             {/* Floating tech pills */}
-            {TECH_BADGES.map(({ label, Icon, position, depth, delay, iconColor }) => (
-              <div
-                key={label}
-                className={`absolute ${position}`}
-                style={{ transform: `translateZ(${depth}px)` }}
-              >
+            {badges.map((b, i) => {
+              const Icon = ICON_MAP[b.icon];
+              return (
                 <div
-                  className="hero-float inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-slate-900/85 px-2.5 py-1 text-[11px] text-slate-200 shadow-lg sm:px-3 sm:py-1.5 sm:text-xs"
-                  style={{ animationDelay: delay }}
+                  key={`${b.label}-${i}`}
+                  className="absolute"
+                  style={{ left: `${b.x}%`, top: `${b.y}%`, transform: `translateZ(${b.depth}px)` }}
                 >
-                  <Icon className={`h-3.5 w-3.5 ${iconColor}`} />
-                  <span>{label}</span>
+                  <div
+                    className="hero-float inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-slate-900/85 px-2.5 py-1 text-[11px] text-slate-200 shadow-lg sm:px-3 sm:py-1.5 sm:text-xs"
+                    style={{ animationDelay: `-${(i * 0.6).toFixed(1)}s` }}
+                  >
+                    <Icon className={`h-3.5 w-3.5 ${COLOR_MAP[b.color]}`} />
+                    <span>{b.label}</span>
+                  </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </motion.div>
       </div>
     </div>
-  )
-}
+  );
+};
 
 export default HeroShowcase3D;
